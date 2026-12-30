@@ -1,0 +1,36 @@
+# Generic example template only; not the original lab file.
+# Run from the repository root:
+#   cp .env.example .env    (then set your own passwords in .env)
+#   docker compose --env-file .env -f configuration/docker-compose.example.yml up -d
+# Never commit real credentials or the .env file.
+services:
+  nginx:
+    image: nginx:stable
+    ports:
+      - "127.0.0.1:8080:80"   # reachable from this machine only
+    volumes:
+      - ./nginx/default.conf.example:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/html:/usr/share/nginx/html:ro
+    depends_on:
+      - phpmyadmin
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD locally}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-labdb}
+      MYSQL_USER: ${MYSQL_USER:-labuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD locally}
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment:
+      PMA_HOST: mysql
+      PMA_ABSOLUTE_URI: http://localhost:8080/phpmyadmin/
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:

@@ -1,0 +1,20 @@
+# Generic template. Adapt paths and upstream names to your actual setup.
+server {
+    listen 80;
+    server_name localhost;
+    absolute_redirect off;   # keeps the published port in redirects
+
+    location / {
+        root /usr/share/nginx/html;
+        index index.html;
+        try_files $uri $uri/ =404;
+    }
+
+    location /phpmyadmin/ {
+        proxy_pass http://phpmyadmin/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

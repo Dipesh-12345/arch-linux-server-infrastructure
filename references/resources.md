@@ -1,0 +1,15 @@
+# Official learning resources
+
+- [Arch Linux](https://archlinux.org/)
+- [Arch Wiki](https://wiki.archlinux.org/)
+- [Arch installation guide](https://wiki.archlinux.org/title/Installation_guide)
+- [Pacman](https://wiki.archlinux.org/title/Pacman)
+- [systemd](https://systemd.io/)
+- [OpenSSH manual](https://www.openssh.com/manual.html)
+- [Docker](https://docs.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [Nginx](https://nginx.org/en/docs/)
+- [MySQL](https://dev.mysql.com/doc/)
+- [phpMyAdmin](https://docs.phpmyadmin.net/)
+- [Git](https://git-scm.com/doc)
+- [GitHub](https://docs.github.com/)

@@ -1,0 +1,4 @@
+# Example only. Validate against your installed OpenSSH version.
+PermitRootLogin no
+PasswordAuthentication yes
+AllowUsers dipesh ashley avery evelynn james
