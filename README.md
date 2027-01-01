@@ -134,6 +134,4 @@ A reverse-proxy routing issue caused phpMyAdmin requests to return HTTP 404. The
 - If a real credential was previously exposed, rotate it before making the repository public.
 - Do not expose phpMyAdmin or database services publicly without appropriate access controls.
 
-## Author
 
-**Dipesh**
